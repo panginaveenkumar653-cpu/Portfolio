@@ -19,6 +19,10 @@ import {
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import profileImage from './assets/naveen-profile.png'
+import discoverAmazonImage from './assets/discover-amazon.png'
+import aarogyaDristiImage from './assets/aarogya-dristi.png'
+import invoiceGeneratorImage from './assets/invoice-generator.png'
+import studentGradePortalImage from './assets/student-grade-portal.png'
 import './App.css'
 
 const skillGroups = [
@@ -52,19 +56,50 @@ const skillGroups = [
 const projects = [
   {
     number: '01',
-    title: 'Invoice Generator',
+    title: 'Discover-the-Amazon',
     description:
-      'A simple way to create clear, professional invoices and keep billing details organized.',
-    tags: ['React', 'JavaScript', 'CSS'],
-    visual: 'invoice',
+      'A 20-page responsive website inspired by the Amazon rainforest, with gallery-ready layouts and a shared contact experience.',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    visual: 'amazon',
+    image: discoverAmazonImage,
+    imageAlt: 'Discover the Amazon website homepage',
+    live: 'https://discover-the-amazon.onrender.com',
+    github: 'https://github.com/panginaveenkumar653-cpu/Discover-the-Amazon',
   },
   {
     number: '02',
-    title: 'Expense Tracker',
+    title: 'Invoice Generator',
     description:
-      'A personal finance app concept for recording expenses and getting a clearer view of spending.',
-    tags: ['React', 'JavaScript', 'MongoDB'],
-    visual: 'expense',
+      'A practical JavaScript application for creating clear, professional invoices and organizing billing details.',
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    visual: 'invoice',
+    image: invoiceGeneratorImage,
+    imageAlt: 'Invoice Generator website homepage',
+    github: 'https://github.com/panginaveenkumar653-cpu/Invoice-generator',
+  },
+  {
+    number: '03',
+    title: 'AAROGYA-DRISTI',
+    description:
+      'An AI-assisted oral cancer early-detection concept supporting telemedicine, doctor consultations, and digital health records.',
+    tags: ['JavaScript'],
+    visual: 'health',
+    image: aarogyaDristiImage,
+    imageAlt: 'AAROGYA-DRISTI healthcare website homepage',
+    live: 'https://aarogya-dristi-1.onrender.com',
+    github: 'https://github.com/ganeshpetla231-source/AAROGYA-DRISTI',
+  },
+  {
+    number: '04',
+    title: 'Student Grade Portal',
+    description:
+      'A user-friendly web application for helping students and teachers manage grades and academic records.',
+    tags: ['JavaScript'],
+    visual: 'education',
+    image: studentGradePortalImage,
+    imageAlt: 'Student Grade Portal website homepage',
+    live: 'https://student-grade-portal-frontend.onrender.com/',
+    github: 'https://github.com/petlaclarckkar/student-grade-portal',
   },
 ]
 
@@ -304,7 +339,7 @@ function App() {
         <div className="projects-heading">
           <div className="section-heading">
             <p className="eyebrow">04 / Featured projects</p>
-            <h2>Made with <span>purpose.</span></h2>
+            <h2>My <span>Portfolio.</span></h2>
           </div>
           <p className="body-copy projects-intro">
             A few ideas shaped into practical, user-friendly web projects.
@@ -321,30 +356,36 @@ function App() {
               transition={{ duration: 0.55, delay: Number(project.number) * 0.1 }}
             >
               <div className={`project-visual project-visual-${project.visual}`} aria-hidden="true">
-                <div className="preview-window">
-                  <div className="preview-topbar">
-                    <span /><span /><span />
-                    <i />
-                  </div>
-                  {project.visual === 'invoice' ? (
-                    <div className="invoice-preview">
-                      <div className="preview-greeting"><span>INVOICE</span><b>+</b></div>
-                      <div className="preview-title">Create an invoice</div>
-                      <div className="preview-field"><span>Client name</span><i /></div>
-                      <div className="preview-field"><span>Project details</span><i /></div>
-                      <div className="preview-total"><span>Total</span><b>Ready to send</b></div>
-                    </div>
+                <div className={`preview-window${project.image ? ' preview-window-image' : ''}`}>
+                  {project.image ? (
+                    <img className="project-screenshot" src={project.image} alt={project.imageAlt} />
                   ) : (
-                    <div className="expense-preview">
-                      <div className="preview-greeting"><span>OVERVIEW</span><b>•••</b></div>
-                      <div className="preview-title">Your spending</div>
-                      <div className="expense-chart">
-                        {[34, 56, 42, 74, 50, 88, 62, 100, 68, 84, 55, 76].map((height, index) => (
-                          <i className={index === 7 ? 'highlight-bar' : ''} key={height} style={{ height: `${height}%` }} />
-                        ))}
+                    <>
+                      <div className="preview-topbar">
+                        <span /><span /><span />
+                        <i />
                       </div>
-                      <div className="expense-legend"><i /><span>Monthly overview</span><b>↗</b></div>
-                    </div>
+                      {project.visual === 'invoice' ? (
+                        <div className="invoice-preview">
+                          <div className="preview-greeting"><span>INVOICE</span><b>+</b></div>
+                          <div className="preview-title">Create an invoice</div>
+                          <div className="preview-field"><span>Client name</span><i /></div>
+                          <div className="preview-field"><span>Project details</span><i /></div>
+                          <div className="preview-total"><span>Total</span><b>Ready to send</b></div>
+                        </div>
+                      ) : (
+                        <div className="expense-preview">
+                          <div className="preview-greeting"><span>OVERVIEW</span><b>•••</b></div>
+                          <div className="preview-title">Your spending</div>
+                          <div className="expense-chart">
+                            {[34, 56, 42, 74, 50, 88, 62, 100, 68, 84, 55, 76].map((height, index) => (
+                              <i className={index === 7 ? 'highlight-bar' : ''} key={height} style={{ height: `${height}%` }} />
+                            ))}
+                          </div>
+                          <div className="expense-legend"><i /><span>Monthly overview</span><b>↗</b></div>
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
                 <span className="visual-glow" />
@@ -359,8 +400,15 @@ function App() {
                   {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
                 </div>
                 <div className="project-links" aria-label={`${project.title} project links`}>
-                  <span><ArrowUpRight size={13} /> Live demo not linked</span>
-                  <span><Code2 size={13} /> GitHub link not added</span>
+                  {project.forkedFrom && <span>Forked from {project.forkedFrom}</span>}
+                  {project.live && (
+                    <a href={project.live} target="_blank" rel="noreferrer">
+                      <ArrowUpRight size={13} /> Live demo
+                    </a>
+                  )}
+                  <a href={project.github} target="_blank" rel="noreferrer">
+                    <Code2 size={13} /> View on GitHub <ArrowUpRight size={12} />
+                  </a>
                 </div>
               </div>
             </motion.article>
@@ -498,3 +546,4 @@ function App() {
 }
 
 export default App
+
